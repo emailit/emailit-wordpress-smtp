@@ -1,0 +1,620 @@
+# Copyright (C) 2026 Emailit
+# This file is distributed under the GPL-2.0-or-later.
+msgid ""
+msgstr ""
+"Project-Id-Version: Emailit SMTP 1.0.0\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/emailit-smtp\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"POT-Creation-Date: 2026-11-25T11:34:14+00:00\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"X-Generator: WP-CLI 2.12.0\n"
+"X-Domain: emailit-smtp\n"
+
+#. Plugin Name of the plugin
+#: emailit-smtp.php
+#: includes/class-admin.php:53
+#: includes/class-admin.php:54
+#: includes/class-admin.php:220
+msgid "Emailit SMTP"
+msgstr ""
+
+#. Plugin URI of the plugin
+#: emailit-smtp.php
+msgid "https://emailit.com/docs/frameworks/wordpress/"
+msgstr ""
+
+#. Description of the plugin
+#: emailit-smtp.php
+msgid "Sends all WordPress email through the Emailit SMTP relay. Paces bursts to your sending limit, queues what doesn't fit and retries emails that fail for a temporary reason."
+msgstr ""
+
+#. Author of the plugin
+#: emailit-smtp.php
+msgid "Emailit"
+msgstr ""
+
+#. Author URI of the plugin
+#: emailit-smtp.php
+msgid "https://emailit.com"
+msgstr ""
+
+#: includes/class-admin.php:98
+#: includes/class-admin.php:224
+msgid "Settings"
+msgstr ""
+
+#: includes/class-admin.php:117
+msgid "The Emailit plugin is active and sends your email, so Emailit SMTP is idle. You can deactivate Emailit SMTP."
+msgstr ""
+
+#. translators: %s: link to the settings screen.
+#: includes/class-admin.php:124
+#, php-format
+msgid "Emailit SMTP isn't sending email yet. %s"
+msgstr ""
+
+#. translators: %s: link to the settings screen.
+#: includes/class-admin.php:124
+msgid "Add your API key"
+msgstr ""
+
+#. translators: %s: plugin names.
+#: includes/class-admin.php:135
+#, php-format
+msgid "%s also changes how WordPress sends email. Deactivate it so all email goes through Emailit."
+msgstr ""
+
+#. translators: 1: number of emails, 2: time until the limit resets.
+#: includes/class-admin.php:148
+#, php-format
+msgid "Your Emailit workspace reached its daily sending limit. %1$s queued emails will be sent automatically in about %2$s, after the limit resets at 00:00 UTC."
+msgstr ""
+
+#. translators: %s: link to the settings screen.
+#: includes/class-admin.php:158
+#, php-format
+msgid "Emailit rejected the API key, so emails are being queued. Check the key in %s."
+msgstr ""
+
+#: includes/class-admin.php:159
+msgid "Emailit SMTP settings"
+msgstr ""
+
+#. translators: 1: number of emails, 2: link to the email log.
+#: includes/class-admin.php:170
+#, php-format
+msgid "%1$s email could not be delivered. %2$s"
+msgid_plural "%1$s emails could not be delivered. %2$s"
+msgstr[0] ""
+msgstr[1] ""
+
+#: includes/class-admin.php:179
+msgid "See why"
+msgstr ""
+
+#: includes/class-admin.php:199
+msgid "Emailit SMTP:"
+msgstr ""
+
+#: includes/class-admin.php:226
+msgid "Emails"
+msgstr ""
+
+#: includes/class-admin.php:262
+msgid "SMTP conversation"
+msgstr ""
+
+#: includes/class-admin.php:303
+msgid "Not sending yet"
+msgstr ""
+
+#. translators: 1: link to Emailit sign-up, 2: link to the API keys docs.
+#: includes/class-admin.php:308
+#, php-format
+msgid "Paste an Emailit API key below. No account yet? %1$s. Then add and verify your domain and %2$s."
+msgstr ""
+
+#: includes/class-admin.php:309
+msgid "Create one for free"
+msgstr ""
+
+#: includes/class-admin.php:310
+msgid "create an API key"
+msgstr ""
+
+#. translators: %s: time until sending resumes.
+#: includes/class-admin.php:318
+#, php-format
+msgid "Paused, resumes in %s"
+msgstr ""
+
+#: includes/class-admin.php:323
+msgid "Sending through Emailit"
+msgstr ""
+
+#: includes/class-admin.php:326
+msgid "Server"
+msgstr ""
+
+#: includes/class-admin.php:326
+msgid "unencrypted"
+msgstr ""
+
+#: includes/class-admin.php:327
+msgid "Speed"
+msgstr ""
+
+#. translators: %s: emails per second.
+#: includes/class-admin.php:330
+#, php-format
+msgid "%s emails per second"
+msgstr ""
+
+#: includes/class-admin.php:331
+msgid "(fixed)"
+msgstr ""
+
+#: includes/class-admin.php:331
+msgid "(learned from Emailit)"
+msgstr ""
+
+#: includes/class-admin.php:331
+msgid "(automatic)"
+msgstr ""
+
+#: includes/class-admin.php:334
+msgid "Queue"
+msgstr ""
+
+#. translators: %s: number of emails.
+#: includes/class-admin.php:347
+#, php-format
+msgid "%s waiting"
+msgid_plural "%s waiting"
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: %s: number of emails.
+#: includes/class-admin.php:357
+#, php-format
+msgid "%s failed"
+msgid_plural "%s failed"
+msgstr[0] ""
+msgstr[1] ""
+
+#: includes/class-admin.php:375
+msgid "Your workspace reached its daily sending limit. New emails are queued and sent after the limit resets at 00:00 UTC."
+msgstr ""
+
+#: includes/class-admin.php:377
+msgid "Emailit rejected the API key. New emails are queued. Save a valid key to resume."
+msgstr ""
+
+#: includes/class-admin.php:379
+msgid "WordPress couldn't connect to smtp.emailit.com. New emails are queued and sent when the connection works again. If this persists, try another port."
+msgstr ""
+
+#: includes/class-admin.php:381
+msgid "New emails are queued and sent automatically."
+msgstr ""
+
+#. translators: %s: plugin names.
+#: includes/class-admin.php:403
+#, php-format
+msgid "%s is active too. Only one plugin can send WordPress email; deactivate the others."
+msgstr ""
+
+#: includes/class-admin.php:409
+msgid "Connection"
+msgstr ""
+
+#: includes/class-admin.php:412
+msgid "API key"
+msgstr ""
+
+#. translators: %s: constant name.
+#: includes/class-admin.php:419
+#, php-format
+msgid "Set with %s in wp-config.php."
+msgstr ""
+
+#: includes/class-admin.php:425
+msgid "Remove"
+msgstr ""
+
+#: includes/class-admin.php:428
+msgid "The saved key can't be read because the site's security keys changed. Paste the key again."
+msgstr ""
+
+#. translators: 1: dashboard path, 2: constant example.
+#: includes/class-admin.php:434
+#, php-format
+msgid "Your API key is the SMTP password. Create one in Emailit under %1$s; a Sending Only key restricted to your domain is enough. To keep it out of the database, add %2$s to wp-config.php instead."
+msgstr ""
+
+#: includes/class-admin.php:435
+msgid "Email API > API Keys"
+msgstr ""
+
+#: includes/class-admin.php:444
+msgid "Port"
+msgstr ""
+
+#: includes/class-admin.php:449
+msgid "587 with STARTTLS (recommended)"
+msgstr ""
+
+#: includes/class-admin.php:450
+msgid "465 with TLS"
+msgstr ""
+
+#: includes/class-admin.php:451
+msgid "2525 with STARTTLS"
+msgstr ""
+
+#: includes/class-admin.php:452
+msgid "2587 with STARTTLS"
+msgstr ""
+
+#: includes/class-admin.php:453
+msgid "25 with STARTTLS"
+msgstr ""
+
+#: includes/class-admin.php:460
+msgid "If your host blocks 587, try 2525 or 465."
+msgstr ""
+
+#: includes/class-admin.php:465
+msgid "Sender"
+msgstr ""
+
+#: includes/class-admin.php:468
+msgid "From email"
+msgstr ""
+
+#: includes/class-admin.php:471
+msgid "An address on a domain you verified in Emailit."
+msgstr ""
+
+#: includes/class-admin.php:475
+msgid "From name"
+msgstr ""
+
+#: includes/class-admin.php:478
+msgid "Use this name for every email, even when a plugin sets its own"
+msgstr ""
+
+#: includes/class-admin.php:482
+msgid "Other From addresses"
+msgstr ""
+
+#: includes/class-admin.php:485
+msgid "Replace addresses on other domains (recommended)"
+msgstr ""
+
+#: includes/class-admin.php:486
+msgid "Always send from my From email"
+msgstr ""
+
+#: includes/class-admin.php:487
+msgid "Keep what plugins set (only replace the WordPress default)"
+msgstr ""
+
+#: includes/class-admin.php:488
+msgid "Emailit only sends from verified domains. When a plugin sends from another domain, for example a contact form using the visitor's address, the email goes out from your From email and replies still reach the original address."
+msgstr ""
+
+#: includes/class-admin.php:494
+msgid "Throttling and retries"
+msgstr ""
+
+#: includes/class-admin.php:497
+msgid "Sending speed"
+msgstr ""
+
+#: includes/class-admin.php:500
+msgid "Automatic: follow my workspace's per-second limit (recommended)"
+msgstr ""
+
+#. translators: %s: number input.
+#: includes/class-admin.php:505
+#, php-format
+msgid "At most %s emails per second"
+msgstr ""
+
+#: includes/class-admin.php:510
+msgid "Bursts are paced to this speed. A page load sends up to 10 emails right away; the rest are queued and sent in the background. When the daily limit is reached, emails wait in the queue until it resets."
+msgstr ""
+
+#: includes/class-admin.php:515
+msgid "Retries"
+msgstr ""
+
+#: includes/class-admin.php:517
+msgid "Queue emails that fail for a temporary reason and retry them for up to 30 hours"
+msgstr ""
+
+#: includes/class-admin.php:518
+msgid "Covers connection problems, timeouts, limits and other 4xx replies. Emails Emailit refuses for good, such as from an unverified domain, aren't retried."
+msgstr ""
+
+#: includes/class-admin.php:522
+msgid "Log"
+msgstr ""
+
+#: includes/class-admin.php:524
+msgid "Keep a list of sent and failed emails for 14 days (recipients and subjects only)"
+msgstr ""
+
+#: includes/class-admin.php:533
+msgid "Send a test email"
+msgstr ""
+
+#: includes/class-admin.php:536
+msgid "Send to"
+msgstr ""
+
+#: includes/class-admin.php:538
+msgid "Sent right away, without the queue. Until your workspace has production access, Emailit only delivers to the account emails of workspace members."
+msgstr ""
+
+#: includes/class-admin.php:539
+msgid "Send test email"
+msgstr ""
+
+#: includes/class-admin.php:542
+msgid "Need more?"
+msgstr ""
+
+#: includes/class-admin.php:543
+msgid "The Emailit plugin sends through the Emailit API instead, keeps a full email log with delivery status, and connects WooCommerce and form plugins to your Emailit contacts and automations."
+msgstr ""
+
+#: includes/class-admin.php:544
+msgid "WordPress guide"
+msgstr ""
+
+#: includes/class-admin.php:544
+msgid "SMTP troubleshooting"
+msgstr ""
+
+#: includes/class-admin.php:573
+msgid "All"
+msgstr ""
+
+#: includes/class-admin.php:574
+#: includes/class-admin.php:718
+msgid "Queued"
+msgstr ""
+
+#: includes/class-admin.php:575
+#: includes/class-admin.php:721
+msgid "Failed"
+msgstr ""
+
+#: includes/class-admin.php:576
+#: includes/class-admin.php:720
+msgid "Sent"
+msgstr ""
+
+#: includes/class-admin.php:607
+msgid "Send queued emails now"
+msgstr ""
+
+#: includes/class-admin.php:610
+msgid "Retry failed emails"
+msgstr ""
+
+#: includes/class-admin.php:611
+msgid "Delete failed emails"
+msgstr ""
+
+#: includes/class-admin.php:614
+msgid "Clear sent log"
+msgstr ""
+
+#: includes/class-admin.php:620
+#: includes/class-privacy.php:107
+msgid "Date"
+msgstr ""
+
+#: includes/class-admin.php:621
+#: includes/class-privacy.php:111
+msgid "To"
+msgstr ""
+
+#: includes/class-admin.php:622
+#: includes/class-privacy.php:115
+msgid "Subject"
+msgstr ""
+
+#: includes/class-admin.php:623
+#: includes/class-privacy.php:119
+msgid "Status"
+msgstr ""
+
+#: includes/class-admin.php:624
+msgid "Details"
+msgstr ""
+
+#: includes/class-admin.php:625
+msgid "Actions"
+msgstr ""
+
+#: includes/class-admin.php:630
+msgid "No emails here yet."
+msgstr ""
+
+#: includes/class-admin.php:653
+msgid "Send now"
+msgstr ""
+
+#: includes/class-admin.php:653
+msgid "Retry"
+msgstr ""
+
+#: includes/class-admin.php:655
+msgid "Delete"
+msgstr ""
+
+#: includes/class-admin.php:680
+msgid "Newer"
+msgstr ""
+
+#: includes/class-admin.php:697
+msgid "Older"
+msgstr ""
+
+#: includes/class-admin.php:703
+msgid "The log is off, so only queued and failed emails are listed."
+msgstr ""
+
+#: includes/class-admin.php:706
+msgid "WP-Cron is disabled on this site. Make sure a system cron job runs wp-cron.php every minute, or queued emails wait until you send them from here."
+msgstr ""
+
+#: includes/class-admin.php:719
+msgid "Sending"
+msgstr ""
+
+#. translators: %s: time until the next attempt.
+#: includes/class-admin.php:730
+#, php-format
+msgid "next try in %s"
+msgstr ""
+
+#: includes/class-admin.php:732
+msgid "sending shortly"
+msgstr ""
+
+#. translators: %s: number of attempts.
+#: includes/class-admin.php:738
+#, php-format
+msgid "%s attempts"
+msgstr ""
+
+#: includes/class-admin.php:760
+#: includes/class-admin.php:905
+msgid "You are not allowed to do this."
+msgstr ""
+
+#: includes/class-admin.php:766
+msgid "Enter a valid email address."
+msgstr ""
+
+#: includes/class-admin.php:768
+msgid "Save your API key first."
+msgstr ""
+
+#. translators: %s: site name.
+#: includes/class-admin.php:832
+#, php-format
+msgid "Emailit SMTP test from %s"
+msgstr ""
+
+#: includes/class-admin.php:836
+#: includes/class-admin.php:837
+msgid "This test email was sent by the Emailit SMTP plugin. WordPress can now send email through Emailit."
+msgstr ""
+
+#. translators: %s: recipient.
+#: includes/class-admin.php:853
+#, php-format
+msgid "Test email sent to %s."
+msgstr ""
+
+#. translators: %s: Emailit email ID.
+#: includes/class-admin.php:858
+#, php-format
+msgid "Emailit ID: %s"
+msgstr ""
+
+#: includes/class-admin.php:870
+msgid "The test email wasn't sent:"
+msgstr ""
+
+#: includes/class-admin.php:884
+msgid "Check that the API key is complete and still exists in Emailit."
+msgstr ""
+
+#: includes/class-admin.php:887
+msgid "Your host may block this port. Try 2525 or 465."
+msgstr ""
+
+#: includes/class-admin.php:890
+msgid "Use a From email on a domain you verified in Emailit."
+msgstr ""
+
+#: includes/class-admin.php:893
+msgid "Your workspace doesn't have production access yet, so you can only send to workspace members."
+msgstr ""
+
+#: includes/class-admin.php:915
+msgid "The email was sent again. Check its status below."
+msgstr ""
+
+#: includes/class-admin.php:919
+msgid "Email deleted."
+msgstr ""
+
+#. translators: %s: number of emails.
+#: includes/class-admin.php:925
+#, php-format
+msgid "Queue processed. %s emails are still waiting."
+msgstr ""
+
+#. translators: %s: number of emails.
+#: includes/class-admin.php:931
+#, php-format
+msgid "%s email sent again."
+msgid_plural "%s emails sent again."
+msgstr[0] ""
+msgstr[1] ""
+
+#: includes/class-admin.php:935
+msgid "Failed emails deleted."
+msgstr ""
+
+#: includes/class-admin.php:939
+msgid "Sent log cleared."
+msgstr ""
+
+#: includes/class-mailer.php:126
+msgid "The email could not be saved to the queue."
+msgstr ""
+
+#: includes/class-plugin.php:60
+msgid "Every minute (Emailit SMTP queue)"
+msgstr ""
+
+#: includes/class-privacy.php:39
+msgid "This site sends its emails, such as order confirmations, password resets and replies to forms, through Emailit, an email delivery service. Emailit receives each email's recipients, sender, subject, content and attachments in order to deliver it."
+msgstr ""
+
+#. translators: %s: link to Emailit's privacy policy.
+#: includes/class-privacy.php:42
+#, php-format
+msgid "See Emailit's privacy policy: %s"
+msgstr ""
+
+#: includes/class-privacy.php:56
+#: includes/class-privacy.php:70
+#: includes/class-privacy.php:103
+msgid "Emails sent through Emailit SMTP"
+msgstr ""
+
+#: includes/class-privacy.php:123
+msgid "Emailit ID"
+msgstr ""
+
+#: includes/class-privacy.php:158
+msgid "Emails still waiting in the queue were kept so they can be delivered."
+msgstr ""
+
+#: includes/class-queue.php:355
+msgid "The queued email could not be read."
+msgstr ""

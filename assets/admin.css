@@ -1,0 +1,194 @@
+.emailit-smtp__title {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+}
+
+.emailit-smtp__mark {
+	width: 32px;
+	height: 25px;
+}
+
+.emailit-smtp__count {
+	display: inline-block;
+	min-width: 18px;
+	padding: 0 6px;
+	border-radius: 9px;
+	background: #d63638;
+	color: #fff;
+	font-size: 11px;
+	line-height: 18px;
+	text-align: center;
+}
+
+.emailit-smtp__layout {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr) 320px;
+	gap: 20px;
+	margin-top: 16px;
+}
+
+@media (max-width: 1100px) {
+	.emailit-smtp__layout {
+		grid-template-columns: minmax(0, 1fr);
+	}
+}
+
+.emailit-smtp__card {
+	margin: 0 0 20px;
+	padding: 4px 20px 12px;
+	border: 1px solid #dcdcde;
+	border-radius: 8px;
+	background: #fff;
+}
+
+.emailit-smtp__card h2 {
+	margin-top: 16px;
+}
+
+.emailit-smtp__status {
+	padding-top: 12px;
+}
+
+.emailit-smtp__state {
+	display: flex;
+	align-items: center;
+	gap: 6px;
+	margin: 4px 0 8px;
+	font-size: 15px;
+	font-weight: 600;
+}
+
+.emailit-smtp__state.is-on .dashicons {
+	color: #00a32a;
+}
+
+.emailit-smtp__state.is-paused .dashicons {
+	color: #dba617;
+}
+
+.emailit-smtp__state.is-off .dashicons {
+	color: #d63638;
+}
+
+.emailit-smtp__facts {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+	gap: 12px;
+	margin: 12px 0 4px;
+}
+
+.emailit-smtp__facts dt {
+	color: #646970;
+	font-size: 12px;
+}
+
+.emailit-smtp__facts dd {
+	margin: 2px 0 0;
+}
+
+.emailit-smtp__block {
+	display: block;
+	margin: 6px 0;
+}
+
+.emailit-smtp__inline {
+	margin-left: 8px;
+}
+
+.emailit-smtp__error {
+	color: #b32d2e;
+}
+
+.emailit-smtp__log {
+	max-height: 320px;
+	overflow: auto;
+	padding: 8px;
+	background: #f6f7f7;
+	white-space: pre-wrap;
+}
+
+.emailit-smtp__bulk {
+	clear: both;
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px;
+	margin: 8px 0 12px;
+	padding-top: 8px;
+}
+
+.emailit-smtp__table td {
+	vertical-align: top;
+}
+
+.emailit-smtp__details {
+	word-break: break-word;
+}
+
+.emailit-smtp__details code {
+	display: inline-block;
+	margin-bottom: 4px;
+}
+
+.emailit-smtp__actions form {
+	display: flex;
+	gap: 10px;
+}
+
+.emailit-smtp__badge {
+	display: inline-block;
+	padding: 1px 8px;
+	border-radius: 10px;
+	font-size: 12px;
+	font-weight: 600;
+	line-height: 18px;
+}
+
+.emailit-smtp__badge.is-sent {
+	background: #e5f7ef;
+	color: #007b5e;
+}
+
+.emailit-smtp__badge.is-queued,
+.emailit-smtp__badge.is-sending {
+	background: #fcf5e1;
+	color: #8a6100;
+}
+
+.emailit-smtp__badge.is-failed {
+	background: #fcebec;
+	color: #b32d2e;
+}
+
+.form-table td fieldset label.emailit-smtp__block {
+	display: block;
+}
+
+.emailit-smtp__layout aside input.regular-text {
+	width: 100%;
+}
+
+.emailit-smtp__table th:nth-child(1) {
+	width: 150px;
+}
+
+.emailit-smtp__table th:nth-child(4) {
+	width: 120px;
+}
+
+.emailit-smtp__table th:nth-child(5) {
+	width: 28%;
+}
+
+.emailit-smtp__table th:nth-child(6) {
+	width: 120px;
+}
+
+.emailit-smtp__to {
+	overflow-wrap: anywhere;
+	word-break: normal;
+}
+
+.emailit-smtp__actions form {
+	white-space: nowrap;
+}
