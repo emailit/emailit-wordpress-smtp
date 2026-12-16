@@ -85,7 +85,7 @@ final class Admin {
 		if ( 'settings_page_' . self::PAGE !== $hook ) {
 			return;
 		}
-		wp_enqueue_style( 'emailit-smtp-admin', EMAILIT_SMTP_URL . 'assets/admin.css', array(), EMAILIT_SMTP_VERSION );
+		wp_enqueue_style( 'emailit-smtp-admin', EMAILIT_SMTP_URL . 'assets/admin.css', array( 'dashicons' ), EMAILIT_SMTP_VERSION );
 	}
 
 	/**

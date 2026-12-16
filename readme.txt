@@ -2,7 +2,7 @@
 Contributors: emailit
 Tags: smtp, email, wp mail, email delivery, transactional email
 Requires at least: 6.0
-Tested up to: 7.1
+Tested up to: 7.2
 Requires PHP: 7.4
 Stable tag: 2.0.0
 License: GPLv2 or later
@@ -111,6 +111,7 @@ This plugin connects to Emailit, an email delivery service, to send your site's 
 = 2.0.0 =
 * Version numbers now follow the Emailit API: 2.x talks to API v2.
 * An email with more recipients than the relay takes at once (`452 4.5.3 Too many recipients`) no longer pauses sending until the next day: the refused recipients are sent again on their own.
+* Tested with WordPress 7.2.
 
 = 1.0.0 =
 * First release: Emailit SMTP relay, automatic throttling, queue and retries, From address fixes, test email, email list.
