@@ -14,8 +14,11 @@ defined( 'ABSPATH' ) || exit;
  *
  * Emailit's relay answers `452 4.4.5 Messages per second limit exceeded (2/2)`
  * when a workspace sends faster than its per-second limit and
- * `452 4.5.3 Daily message limit exceeded (5000/5000)` when the day's limit is
- * used up. Both carry the limit, which the throttle learns from.
+ * `452 4.5.3 Daily message limit exceeded (5000/5000)` (or `Daily message
+ * limit reached: 3 recipient(s) left today`) when the day's limit is used up.
+ * Both carry the limit, which the throttle learns from. `452 4.5.3 Too many
+ * recipients` shares the code but only means one email had too many
+ * recipients for one transaction.
  */
 final class Smtp_Error {
 
@@ -90,6 +93,10 @@ final class Smtp_Error {
 		if ( preg_match( '/per second limit|4\.4\.5/i', $text ) ) {
 			$error->type  = self::RATE;
 			$error->limit = self::parse_limit( $text );
+		} elseif ( preg_match( '/too many recipients/i', $text ) ) {
+			// `452 4.5.3 Too many recipients`: one email had more recipients than the relay takes at once.
+			// The recipients it refused are sent again on their own; the day's limit isn't involved.
+			$error->type = self::TEMPORARY;
 		} elseif ( preg_match( '/daily message limit|4\.5\.3/i', $text ) ) {
 			$error->type  = self::DAILY;
 			$error->limit = self::parse_limit( $text );
