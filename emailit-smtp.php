@@ -3,7 +3,7 @@
  * Plugin Name:       Emailit SMTP
  * Plugin URI:        https://emailit.com/docs/frameworks/wordpress/
  * Description:       Sends all WordPress email through the Emailit SMTP relay. Paces bursts to your sending limit, queues what doesn't fit and retries emails that fail for a temporary reason.
- * Version:           2.0.0
+ * Version:           2.0.1
  * Requires at least: 6.0
  * Requires PHP:      7.4
  * Author:            Emailit
@@ -17,7 +17,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'EMAILIT_SMTP_VERSION', '2.0.0' );
+define( 'EMAILIT_SMTP_VERSION', '2.0.1' );
 define( 'EMAILIT_SMTP_FILE', __FILE__ );
 define( 'EMAILIT_SMTP_DIR', plugin_dir_path( __FILE__ ) );
 define( 'EMAILIT_SMTP_URL', plugin_dir_url( __FILE__ ) );

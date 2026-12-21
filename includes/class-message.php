@@ -17,8 +17,10 @@ defined( 'ABSPATH' ) || exit;
  * WordPress builds the email from wp_mail()'s arguments and from filters such
  * as wp_mail_from and wp_mail_content_type. Plugins often add those filters
  * only for the moment they call wp_mail() (WooCommerce does), so the queue
- * keeps the finished result, not the arguments. Attachment files are copied,
- * because plugins often delete them right after wp_mail() returns.
+ * keeps the finished result, not the arguments. Attachment files are kept,
+ * because plugins often delete them right after wp_mail() returns: their
+ * content is stored base64 encoded, under a random name ending in .b64, in
+ * uploads/emailit-smtp/, so a stored file can never run as code.
  */
 final class Message {
 
@@ -74,7 +76,7 @@ final class Message {
 	}
 
 	/**
-	 * Copy attachments somewhere they survive until the email is sent.
+	 * Keep attachments until the email is sent.
 	 *
 	 * @param array<int, array<int, mixed>> $attachments PHPMailer attachments.
 	 * @return array<int, array<string, mixed>>
@@ -93,11 +95,11 @@ final class Message {
 			if ( ! empty( $attachment[5] ) ) {
 				$item['content'] = base64_encode( (string) $attachment[0] ); // phpcs:ignore WordPress.PHP.DiscouragedPHPFunctions.obfuscation_base64_encode -- Binary attachment stored in JSON.
 			} else {
-				$copy = self::copy_file( (string) $attachment[0] );
-				if ( '' === $copy ) {
+				$stored = self::store( (string) $attachment[0] );
+				if ( '' === $stored ) {
 					continue;
 				}
-				$item['path'] = $copy;
+				$item['stored'] = $stored;
 			}
 			$out[] = $item;
 		}
@@ -105,25 +107,82 @@ final class Message {
 	}
 
 	/**
-	 * Copy an attachment into the plugin's private uploads folder.
+	 * Store a file's content base64 encoded, under a random name, in the plugin's folder.
 	 *
 	 * @param string $path Source file.
-	 * @return string The copy's path, or '' if it couldn't be copied.
+	 * @return string The stored file's name, or '' if it couldn't be stored.
 	 */
-	private static function copy_file( $path ) {
-		if ( '' === $path || ! is_readable( $path ) ) {
-			return '';
-		}
+	private static function store( $path ) {
 		$dir = self::storage_dir();
-		if ( '' === $dir ) {
+		if ( '' === $dir || '' === $path || ! is_readable( $path ) ) {
 			return '';
 		}
-		$target = trailingslashit( $dir ) . wp_generate_password( 20, false ) . '-' . sanitize_file_name( wp_basename( $path ) );
-		return copy( $path, $target ) ? $target : '';
+		$raw = file_get_contents( $path ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents -- Local attachment file.
+		if ( false === $raw ) {
+			return '';
+		}
+		$name = wp_generate_password( 32, false ) . '.b64';
+		// phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_file_put_contents, WordPress.PHP.DiscouragedPHPFunctions.obfuscation_base64_encode -- Encoded, so the stored file is never executable.
+		return false !== file_put_contents( $dir . '/' . $name, base64_encode( $raw ) ) ? $name : '';
 	}
 
 	/**
-	 * The folder for attachment copies, created with a deny-all .htaccess and an index file.
+	 * A stored attachment's content.
+	 *
+	 * @param string $name Stored file name.
+	 * @return string|null Null when it's gone.
+	 */
+	private static function stored_content( $name ) {
+		$file = self::stored_path( $name );
+		if ( '' === $file || ! is_readable( $file ) ) {
+			return null;
+		}
+		$raw = base64_decode( (string) file_get_contents( $file ), true ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents, WordPress.PHP.DiscouragedPHPFunctions.obfuscation_base64_decode -- Attachments are stored base64 encoded.
+		return false === $raw ? null : $raw;
+	}
+
+	/**
+	 * The full path of a stored attachment.
+	 *
+	 * @param string $name Stored file name.
+	 * @return string '' when the name isn't one the plugin gives.
+	 */
+	private static function stored_path( $name ) {
+		$dir = self::storage_dir();
+		return '' !== $dir && preg_match( '/^[A-Za-z0-9]{32}\.b64$/', $name ) ? $dir . '/' . $name : '';
+	}
+
+	/**
+	 * The folder where version 2.0 and older copied attachments.
+	 *
+	 * @return string
+	 */
+	public static function legacy_dir() {
+		$uploads = wp_upload_dir( null, false );
+		return empty( $uploads['error'] ) ? trailingslashit( $uploads['basedir'] ) . 'emailit-smtp-queue' : '';
+	}
+
+	/**
+	 * Remove the folder version 2.0 and older used, once nothing in it is waiting to be sent.
+	 *
+	 * @return void
+	 */
+	public static function remove_legacy_dir() {
+		$dir = self::legacy_dir();
+		if ( '' === $dir || ! is_dir( $dir ) ) {
+			return;
+		}
+		if ( array_diff( (array) scandir( $dir ), array( '.', '..', '.htaccess', 'index.php' ) ) ) {
+			return;
+		}
+		wp_delete_file( $dir . '/.htaccess' );
+		wp_delete_file( $dir . '/index.php' );
+		rmdir( $dir ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_rmdir -- Empty folder the plugin created.
+	}
+
+	/**
+	 * The plugin's folder in uploads, for stored attachments. It's created with an index file and a
+	 * .htaccess that denies web access.
 	 *
 	 * @return string
 	 */
@@ -132,13 +191,13 @@ final class Message {
 		if ( ! empty( $uploads['error'] ) ) {
 			return '';
 		}
-		$dir = trailingslashit( $uploads['basedir'] ) . 'emailit-smtp-queue';
+		$dir = trailingslashit( $uploads['basedir'] ) . 'emailit-smtp';
 		if ( ! is_dir( $dir ) ) {
 			if ( ! wp_mkdir_p( $dir ) ) {
 				return '';
 			}
 			// phpcs:disable WordPress.WP.AlternativeFunctions.file_system_operations_file_put_contents -- Small static files written once.
-			file_put_contents( $dir . '/.htaccess', "Require all denied\nDeny from all\n" );
+			file_put_contents( $dir . '/.htaccess', "<IfModule mod_authz_core.c>\n\tRequire all denied\n</IfModule>\n<IfModule !mod_authz_core.c>\n\tDeny from all\n</IfModule>\n" );
 			file_put_contents( $dir . '/index.php', "<?php\n// Silence is golden.\n" );
 			// phpcs:enable WordPress.WP.AlternativeFunctions.file_system_operations_file_put_contents
 		}
@@ -213,7 +272,18 @@ final class Message {
 				} else {
 					$mailer->addStringAttachment( $content, $a['name'], $a['encoding'], $a['type'], $a['disposition'] );
 				}
+			} elseif ( ! empty( $a['stored'] ) ) {
+				$content = self::stored_content( (string) $a['stored'] );
+				if ( null === $content ) {
+					continue;
+				}
+				if ( $inline ) {
+					$mailer->addStringEmbeddedImage( $content, $a['cid'], $a['name'], $a['encoding'], $a['type'], $a['disposition'] );
+				} else {
+					$mailer->addStringAttachment( $content, $a['name'], $a['encoding'], $a['type'], $a['disposition'] );
+				}
 			} elseif ( isset( $a['path'] ) && is_readable( $a['path'] ) ) {
+				// A raw copy that version 2.0 or older queued.
 				if ( $inline ) {
 					$mailer->addEmbeddedImage( $a['path'], $a['cid'], $a['name'], $a['encoding'], $a['type'], $a['disposition'] );
 				} else {
@@ -258,7 +328,7 @@ final class Message {
 	}
 
 	/**
-	 * Delete the attachment copies.
+	 * Delete the stored attachments.
 	 *
 	 * @return void
 	 */
@@ -266,10 +336,16 @@ final class Message {
 		if ( empty( $this->data['attachments'] ) ) {
 			return;
 		}
-		$dir = self::storage_dir();
+		$legacy = self::legacy_dir();
 		foreach ( $this->data['attachments'] as $a ) {
-			if ( isset( $a['path'] ) && '' !== $dir && 0 === strpos( $a['path'], $dir ) && file_exists( $a['path'] ) ) {
-				wp_delete_file( $a['path'] );
+			$file = '';
+			if ( ! empty( $a['stored'] ) ) {
+				$file = self::stored_path( (string) $a['stored'] );
+			} elseif ( isset( $a['path'] ) && '' !== $legacy && 0 === strpos( wp_normalize_path( $a['path'] ), trailingslashit( wp_normalize_path( $legacy ) ) ) ) {
+				$file = (string) $a['path'];
+			}
+			if ( '' !== $file && file_exists( $file ) ) {
+				wp_delete_file( $file );
 			}
 		}
 	}

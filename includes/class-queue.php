@@ -591,7 +591,7 @@ final class Queue {
 			}
 			$where = $wpdb->prepare( 'id IN (' . implode( ',', array_fill( 0, count( $ids ), '%d' ) ) . ')', $ids );
 		}
-		$stored = $wpdb->get_col( "SELECT message FROM {$table} WHERE {$where} AND message LIKE '%emailit-smtp-queue%'" );
+		$stored = $wpdb->get_col( "SELECT message FROM {$table} WHERE {$where} AND ( message LIKE '%\"stored\":%' OR message LIKE '%emailit-smtp-queue%' )" );
 		foreach ( $stored as $json ) {
 			$message = Message::from_json( (string) $json );
 			if ( $message ) {
@@ -643,6 +643,7 @@ final class Queue {
 			}
 			$more = 1000 === count( $ids );
 		} while ( $more && microtime( true ) < $deadline );
+		Message::remove_legacy_dir();
 		if ( self::count( 'queued' ) || self::count( 'sending' ) ) {
 			self::schedule();
 		}

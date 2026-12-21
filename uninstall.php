@@ -23,10 +23,14 @@ function emailit_smtp_uninstall_site() {
 	wp_clear_scheduled_hook( 'emailit_smtp_process_queue' );
 	wp_clear_scheduled_hook( 'emailit_smtp_cleanup' );
 
+	// Stored attachments: uploads/emailit-smtp, and uploads/emailit-smtp-queue from version 2.0 and older.
 	$uploads = wp_upload_dir( null, false );
 	if ( empty( $uploads['error'] ) ) {
-		$dir = trailingslashit( $uploads['basedir'] ) . 'emailit-smtp-queue';
-		if ( is_dir( $dir ) ) {
+		foreach ( array( 'emailit-smtp', 'emailit-smtp-queue' ) as $folder ) {
+			$dir = trailingslashit( $uploads['basedir'] ) . $folder;
+			if ( ! is_dir( $dir ) ) {
+				continue;
+			}
 			foreach ( (array) scandir( $dir ) as $file ) {
 				if ( is_file( $dir . '/' . $file ) ) {
 					wp_delete_file( $dir . '/' . $file );

@@ -4,7 +4,7 @@ Tags: smtp, email, wp mail, email delivery, transactional email
 Requires at least: 6.0
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 2.0.0
+Stable tag: 2.0.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -108,6 +108,9 @@ This plugin connects to Emailit, an email delivery service, to send your site's 
 
 == Changelog ==
 
+= 2.0.1 =
+* Attachments of queued emails are stored base64 encoded in uploads/emailit-smtp, so a stored file can never run as code. Emails queued by earlier versions are still sent with their attachments.
+
 = 2.0.0 =
 * Version numbers now follow the Emailit API: 2.x talks to API v2.
 * An email with more recipients than the relay takes at once (`452 4.5.3 Too many recipients`) no longer pauses sending until the next day: the refused recipients are sent again on their own.
@@ -117,6 +120,9 @@ This plugin connects to Emailit, an email delivery service, to send your site's 
 * First release: Emailit SMTP relay, automatic throttling, queue and retries, From address fixes, test email, email list.
 
 == Upgrade Notice ==
+
+= 2.0.1 =
+Queued attachments are stored encoded.
 
 = 2.0.0 =
 Emails with very many recipients no longer pause sending until the next day.
