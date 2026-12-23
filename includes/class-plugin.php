@@ -163,7 +163,17 @@ final class Plugin {
 	 * @return bool
 	 */
 	public static function is_default_sender( $address ) {
-		return '' === $address || 0 === strpos( strtolower( $address ), 'wordpress@' );
+		if ( '' === $address ) {
+			return true;
+		}
+
+		// Match wp_mail() on multisite and on sites with a www prefix.
+		$host = (string) wp_parse_url( network_home_url(), PHP_URL_HOST );
+		if ( 0 === strpos( $host, 'www.' ) ) {
+			$host = substr( $host, 4 );
+		}
+
+		return 0 === strcasecmp( $address, 'wordpress@' . $host );
 	}
 
 	/**
