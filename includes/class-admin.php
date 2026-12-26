@@ -521,7 +521,8 @@ final class Admin {
 						<tr>
 							<th scope="row"><?php esc_html_e( 'Log', 'emailit-smtp' ); ?></th>
 							<td>
-								<label><input type="checkbox" name="<?php echo esc_attr( $name ); ?>[log]" value="1" <?php checked( $s['log'] ); ?> /> <?php esc_html_e( 'Keep a list of sent and failed emails for 14 days (recipients and subjects only)', 'emailit-smtp' ); ?></label>
+								<label><input type="checkbox" name="<?php echo esc_attr( $name ); ?>[log]" value="1" <?php checked( $s['log'] ); ?> /> <?php esc_html_e( 'List sent emails for 14 days, by recipients and subject only', 'emailit-smtp' ); ?></label>
+								<p class="description"><?php esc_html_e( 'Failed emails are listed for 14 days either way. Those that can be retried keep their content until then.', 'emailit-smtp' ); ?></p>
 							</td>
 						</tr>
 					</table>

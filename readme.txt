@@ -4,15 +4,15 @@ Tags: smtp, email, wp mail, email delivery, transactional email
 Requires at least: 6.0
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 2.0.1
+Stable tag: 2.0.2
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
-Send WordPress email through the Emailit SMTP relay, with automatic throttling, a queue and retries, so limits and outages don't lose email.
+The official plugin for the Emailit SMTP relay. Sends WordPress email within your sending limits, with a queue and retries for outages.
 
 == Description ==
 
-Emailit SMTP sends every email WordPress sends, from password resets to WooCommerce orders and contact form messages, through the [Emailit](https://emailit.com) SMTP relay instead of your web server. Paste an API key, set your From address, and you're done.
+The official [Emailit](https://emailit.com) plugin for its SMTP relay. It sends every email WordPress sends, from password resets to WooCommerce orders and contact form messages, through Emailit instead of your web server. Paste an API key, set your From address, and you're done.
 
 Unlike a plain SMTP plugin, it keeps sending within your Emailit workspace's limits and doesn't drop emails when something goes wrong:
 
@@ -27,14 +27,14 @@ Unlike a plain SMTP plugin, it keeps sending within your Emailit workspace's lim
 
 * Emails that fail for a temporary reason (a timeout, a connection error, a 4xx reply, a limit) are queued and retried with increasing delays for about 30 hours.
 * When only some recipients fail, only those are retried.
-* Attachments are copied while an email waits in the queue, because plugins often delete them right after sending.
+* Attachments are kept while an email waits in the queue, stored encoded in uploads/emailit-smtp, because plugins often delete them right after sending.
 * Emails Emailit refuses for good, for example from an unverified domain, aren't retried. WordPress gets the error right away, as usual.
 
 **Also included**
 
 * Fixes From addresses Emailit can't send from: when a plugin sends from another domain, such as a contact form using the visitor's address, the email goes out from your address and replies still reach the visitor.
 * A test email that shows the SMTP conversation when something fails, with your API key hidden.
-* A list of queued, failed and recently sent emails (recipients and subjects only), with Retry and Delete.
+* A list of queued, failed and recently sent emails, with Retry and Delete. Sent emails are listed by recipients and subject only, for 14 days. Failed emails that can be retried keep their content until then.
 * The API key can live in wp-config.php instead of the database. A key saved in the settings is stored encrypted.
 * The email list is part of WordPress's personal data export and erasure tools, and the plugin suggests text for your privacy policy.
 * Works with every plugin that uses wp_mail(): WooCommerce, Contact Form 7, WPForms, Gravity Forms, Elementor, membership and LMS plugins.
@@ -60,6 +60,14 @@ To keep the key out of the database, add it to wp-config.php instead:
 `define( 'EMAILIT_API_KEY', 'secret_...' );`
 
 == Frequently Asked Questions ==
+
+= How is it different from other SMTP plugins? =
+
+It's made for one service, the Emailit SMTP relay, so it knows what the relay's replies mean. It learns your workspace's per-second limit from the relay's `452 4.4.5` replies and paces bursts to it. At the daily limit it queues emails until the limit resets, instead of failing them. It retries temporary failures, only for the recipients that failed, and doesn't retry what Emailit refuses for good. It also replaces From addresses on domains Emailit can't send from.
+
+= Does the plugin track my visitors or collect data about my site? =
+
+No. The plugin adds nothing to your site's pages and doesn't report on you, your visitors or your site. Its only connection is to smtp.emailit.com, to send the emails WordPress sends, after you saved an API key. Whether emails record opens and clicks is a setting of your sending domain in Emailit.
 
 = Which SMTP settings does it use? =
 
@@ -108,6 +116,9 @@ This plugin connects to Emailit, an email delivery service, to send your site's 
 
 == Changelog ==
 
+= 2.0.2 =
+* The Log setting and the readme say exactly what the email list keeps: sent emails by recipients and subject only, failed emails with their content while they can be retried.
+
 = 2.0.1 =
 * Attachments of queued emails are stored base64 encoded in uploads/emailit-smtp, so a stored file can never run as code. Emails queued by earlier versions are still sent with their attachments.
 
@@ -120,6 +131,9 @@ This plugin connects to Emailit, an email delivery service, to send your site's 
 * First release: Emailit SMTP relay, automatic throttling, queue and retries, From address fixes, test email, email list.
 
 == Upgrade Notice ==
+
+= 2.0.2 =
+Clearer wording of what the email list keeps.
 
 = 2.0.1 =
 Queued attachments are stored encoded.
