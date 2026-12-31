@@ -4,17 +4,19 @@ Tags: smtp, email, wp mail, email delivery, transactional email
 Requires at least: 6.0
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 2.0.2
+Stable tag: 2.0.3
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
-The official plugin for the Emailit SMTP relay. Sends WordPress email within your sending limits, with a queue and retries for outages.
+The official plugin for the Emailit SMTP relay. Learns your sending limits from the relay's replies, queues what doesn't fit and retries failures.
 
 == Description ==
 
 The official [Emailit](https://emailit.com) plugin for its SMTP relay. It sends every email WordPress sends, from password resets to WooCommerce orders and contact form messages, through Emailit instead of your web server. Paste an API key, set your From address, and you're done.
 
-Unlike a plain SMTP plugin, it keeps sending within your Emailit workspace's limits and doesn't drop emails when something goes wrong:
+It's the smaller of Emailit's two official plugins and only sends email. The [Emailit](https://wordpress.org/plugins/emailit/) plugin sends through the Emailit API instead and adds an email log with delivery status, and form and user sync to Emailit contacts.
+
+Unlike a plain SMTP plugin, Emailit SMTP keeps sending within your Emailit workspace's limits and doesn't drop emails when something goes wrong:
 
 **Automatic throttling**
 
@@ -38,8 +40,6 @@ Unlike a plain SMTP plugin, it keeps sending within your Emailit workspace's lim
 * The API key can live in wp-config.php instead of the database. A key saved in the settings is stored encrypted.
 * The email list is part of WordPress's personal data export and erasure tools, and the plugin suggests text for your privacy policy.
 * Works with every plugin that uses wp_mail(): WooCommerce, Contact Form 7, WPForms, Gravity Forms, Elementor, membership and LMS plugins.
-
-Need delivery status, an email log with content, or WooCommerce and form data in Emailit? Use the [Emailit](https://wordpress.org/plugins/emailit/) plugin instead. It sends through the Emailit API and includes everything Emailit SMTP does.
 
 = Requirements =
 
@@ -116,6 +116,9 @@ This plugin connects to Emailit, an email delivery service, to send your site's 
 
 == Changelog ==
 
+= 2.0.3 =
+* The readme opens with what the plugin does that only works with Emailit, and how it relates to the Emailit plugin.
+
 = 2.0.2 =
 * The Log setting and the readme say exactly what the email list keeps: sent emails by recipients and subject only, failed emails with their content while they can be retried.
 
@@ -131,6 +134,9 @@ This plugin connects to Emailit, an email delivery service, to send your site's 
 * First release: Emailit SMTP relay, automatic throttling, queue and retries, From address fixes, test email, email list.
 
 == Upgrade Notice ==
+
+= 2.0.3 =
+Readme changes only.
 
 = 2.0.2 =
 Clearer wording of what the email list keeps.
